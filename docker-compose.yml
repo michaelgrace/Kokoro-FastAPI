@@ -1,0 +1,20 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: monorepo-backend
+    command: uvicorn main:app --host 0.0.0.0 --port 8011 --reload
+    working_dir: /app
+    ports:
+      - "8011:8011"
+    volumes:
+      - ./backend:/app
+    env_file:
+      - .env
+    networks:
+      - studio-stack_core
+
+networks:
+  studio-stack_core:
+    external: true
