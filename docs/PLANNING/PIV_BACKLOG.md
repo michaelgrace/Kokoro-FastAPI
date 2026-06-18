@@ -38,7 +38,7 @@ These items are accepted for insertion into pending workflow tracking.
 - Objective: add first-party Playwright suite for critical ShipFree or API-adjacent user journeys.
 - Validation: Playwright smoke suite runs in CI or local harness and publishes pass or fail artifact.
 - Dependencies: PIV-MVP-002, PIV-MVP-007.
-- Status: in progress (local execution path fixed via direct Playwright CLI script; harness smoke now runs health + intake/run-id + production metadata determinism checks; CI run evidence is pending because workflow files are not yet on remote default branch).
+- Status: in progress (workflow is now active in CI; initial run failed on API health timeout due legacy compose port mapping mismatch, and robustness fix is pushed. Local and harness smoke are passing, CI reruns are in progress.)
 - Task breakdown:
 	1. add first-party Playwright project scaffold under `shipfree/` test path.
 	2. add smoke flow for story intake trigger and run-id visibility. (implemented in shipfree/tests/e2e/api-smoke.spec.ts)
@@ -50,7 +50,7 @@ These items are accepted for insertion into pending workflow tracking.
 - Objective: add dedicated secret scanning (for example gitleaks) to complement Semgrep and Trivy.
 - Validation: scan runs in harness or CI; findings threshold and triage policy documented.
 - Dependencies: PIV-HARNESS-001.
-- Status: in progress (harness gitleaks active via local/devtools fallback; CI workflow scaffold added at .github/workflows/security-gitleaks.yml, awaiting first run evidence after workflow files are committed/pushed to remote default branch).
+- Status: complete (harness gitleaks active via local/devtools fallback and CI workflow is active with successful runs after switching to Docker CLI invocation; evidence: https://github.com/michaelgrace-ai/monorepo-0/actions/runs/27796453332 and https://github.com/michaelgrace-ai/monorepo-0/actions/runs/27796399750).
 
 ### PIV-HARNESS-006: Runtime security probe baseline
 - Objective: add lightweight runtime security probe (for example ZAP baseline or Schemathesis) after current migration slice closes.
