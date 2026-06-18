@@ -35,14 +35,39 @@ jobs:
 
       - name: Wait for API health
         run: |
+          HEALTH_URL=""
           for i in {1..60}; do
             if curl -fsS http://127.0.0.1:18011/health >/dev/null; then
-              exit 0
+              HEALTH_URL="http://127.0.0.1:18011"
+              break
+            fi
+            if curl -fsS http://127.0.0.1:8011/health >/dev/null; then
+              HEALTH_URL="http://127.0.0.1:8011"
+              break
             fi
             sleep 2
           done
-          echo "API health check timed out"
-          exit 1
+
+          if [ -z "$HEALTH_URL" ]; then
+            echo "API health check timed out"
+            docker compose ps || true
+            docker compose logs --tail=200 || true
+            exit 1
+          fi
+
+          echo "PLAYWRIGHT_BASE_URL=$HEALTH_URL" >> "$GITHUB_ENV"
+          echo "Resolved API base URL: $HEALTH_URL"
+
+      - name: Verify resolved API base URL
+        run: |
+          if [ -z "$PLAYWRIGHT_BASE_URL" ]; then
+            echo "PLAYWRIGHT_BASE_URL was not set"
+            exit 1
+          fi
+          if ! curl -fsS "$PLAYWRIGHT_BASE_URL/health" >/dev/null; then
+            echo "Resolved base URL is not healthy: $PLAYWRIGHT_BASE_URL"
+            exit 1
+          fi
 
       - name: Install ShipFree dependencies
         working-directory: shipfree
