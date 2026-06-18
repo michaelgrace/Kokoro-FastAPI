@@ -1,0 +1,73 @@
+name: ci-playwright-smoke
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  playwright-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Ensure docker network and env file
+        run: |
+          docker network create studio-stack_core || true
+          if [ ! -f .env ]; then
+            cp .env.example .env
+          fi
+
+      - name: Start API
+        run: docker compose up -d --build
+
+      - name: Wait for API health
+        run: |
+          for i in {1..60}; do
+            if curl -fsS http://127.0.0.1:18011/health >/dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "API health check timed out"
+          exit 1
+
+      - name: Install ShipFree dependencies
+        working-directory: shipfree
+        run: npm install --no-audit --no-fund
+
+      - name: Run Playwright API smoke (non-blocking)
+        id: playwright_smoke
+        continue-on-error: true
+        working-directory: shipfree
+        run: >-
+          npm run test:e2e:playwright -- --grep
+          "health endpoint is available|intake endpoint returns run id|production endpoint returns ready metadata and checksum is stable"
+
+      - name: Note non-blocking failure
+        if: steps.playwright_smoke.outcome == 'failure'
+        run: echo "Playwright smoke failed, but this job is currently non-blocking."
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-smoke-report
+          path: shipfree/artifacts/playwright-report
+          if-no-files-found: ignore
+
+      - name: Stop API
+        if: always()
+        run: docker compose down
