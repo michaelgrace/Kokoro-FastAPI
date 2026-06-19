@@ -71,7 +71,7 @@ jobs:
 
       - name: Install ShipFree dependencies
         working-directory: shipfree
-        run: npm install --no-audit --no-fund
+        run: npm install --no-audit --no-fund --legacy-peer-deps
 
       - name: Run Playwright API smoke (non-blocking)
         id: playwright_smoke
