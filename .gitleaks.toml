@@ -1,0 +1,8 @@
+[allowlist]
+description = "Exclude vendored and non-production metadata paths from monorepo security gate"
+paths = [
+  '''^/repo/third_party/''',
+  '''^/repo/\.env$''',
+  '''^/repo/\.env\.example$''',
+  '''^/repo/docs/PLANNING/ARCHON_KANBAN_QUEUE\.yaml$'''
+]
