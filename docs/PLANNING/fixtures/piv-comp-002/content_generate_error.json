@@ -1,0 +1,10 @@
+{
+    "route": "POST /api/content/generate",
+    "request": {
+        "settings": {}
+    },
+    "status_code": 400,
+    "error": {
+        "detail": "Must provide either (kb_id + topic) for KB generation or original_text for rewrite"
+    }
+}

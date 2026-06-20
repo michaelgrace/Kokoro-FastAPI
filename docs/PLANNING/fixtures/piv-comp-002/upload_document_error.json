@@ -1,0 +1,11 @@
+{
+    "route": "POST /files/upload/document",
+    "request": {
+        "kb_id": "runtime-kb-001",
+        "file": "runtime_doc.txt"
+    },
+    "status_code": 404,
+    "error": {
+        "detail": "Knowledge base runtime-kb-001 not found"
+    }
+}

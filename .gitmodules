@@ -1,3 +1,21 @@
 [submodule "third_party/archon"]
 	path = third_party/archon
 	url = https://github.com/coleam00/Archon
+[submodule "third_party/headroom"]
+	path = third_party/headroom
+	url = https://github.com/chopratejas/headroom.git
+[submodule "third_party/openmontage"]
+	path = third_party/openmontage
+	url = https://github.com/calesthio/OpenMontage.git
+[submodule "third_party/ragflow"]
+	path = third_party/ragflow
+	url = https://github.com/infiniflow/ragflow.git
+[submodule "third_party/drawio-skill"]
+	path = third_party/drawio-skill
+	url = https://github.com/Agents365-ai/drawio-skill.git
+[submodule "third_party/graphrag.github.io"]
+	path = third_party/graphrag.github.io
+	url = https://github.com/graphrag/graphrag.github.io.git
+[submodule "third_party/kokoro"]
+	path = third_party/kokoro
+	url = https://github.com/remsky/Kokoro-FastAPI.git

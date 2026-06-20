@@ -1,0 +1,9 @@
+{
+    "route": "POST /videos/{video_id}/transcribe",
+    "status_code": 404,
+    "capture_state": "blocked",
+    "blocked_reason": "No runtime video seeded in isolated environment",
+    "observed_response": {
+        "detail": "Video not found"
+    }
+}

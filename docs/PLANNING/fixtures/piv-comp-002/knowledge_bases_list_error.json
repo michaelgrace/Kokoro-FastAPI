@@ -1,0 +1,7 @@
+{
+    "route": "GET /knowledge-bases/{kb_id}",
+    "status_code": 404,
+    "error": {
+        "detail": "Knowledge Base 'not-a-uuid' not found"
+    }
+}

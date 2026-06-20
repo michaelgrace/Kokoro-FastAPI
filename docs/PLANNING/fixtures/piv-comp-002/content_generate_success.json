@@ -1,0 +1,13 @@
+{
+    "route": "POST /api/content/generate",
+    "request": {
+        "original_text": "Short test text.",
+        "settings": {
+            "platform": "youtube"
+        }
+    },
+    "status_code": 500,
+    "response": "Internal Server Error",
+    "capture_state": "blocked",
+    "blocked_reason": "LLM provider/config dependency not satisfied in isolated runtime"
+}

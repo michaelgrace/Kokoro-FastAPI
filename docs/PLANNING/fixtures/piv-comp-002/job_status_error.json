@@ -1,0 +1,7 @@
+{
+    "route": "GET /jobs/{job_id}",
+    "status_code": 404,
+    "error": {
+        "detail": "Job not found"
+    }
+}

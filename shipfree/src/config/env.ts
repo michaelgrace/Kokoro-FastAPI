@@ -7,6 +7,7 @@ export const env = createEnv({
     DATABASE_URL: z.string().optional(),
     BETTER_AUTH_SECRET: z.string().default('dev-secret-change-in-production'),
     BETTER_AUTH_URL: z.string().default('http://localhost:3000'),
+    SERVICES_API_URL: z.string().default('http://127.0.0.1:18011'),
     BILLING_ENABLED: z.boolean().default(false),
     EMAIL_VERIFICATION_ENABLED: z.boolean().default(false),
 
@@ -111,6 +112,7 @@ export const env = createEnv({
     DATABASE_URL: process.env.DATABASE_URL,
     BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
     BETTER_AUTH_URL: process.env.BETTER_AUTH_URL,
+    SERVICES_API_URL: process.env.SERVICES_API_URL,
     BILLING_ENABLED: process.env.BILLING_ENABLED,
     EMAIL_VERIFICATION_ENABLED: process.env.EMAIL_VERIFICATION_ENABLED,
     SENTRY_DSN: process.env.SENTRY_DSN,

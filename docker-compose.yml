@@ -1,20 +1,214 @@
+name: studio-harness
+
 services:
-  backend:
+  postgres:
+    image: postgres:16-alpine
+    container_name: app-db
+    environment:
+      POSTGRES_DB: shipfree
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - app_db_data:/var/lib/postgresql/data
+    ports:
+      - "15432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d shipfree"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - studio-stack_core
+
+  api:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: monorepo-backend
+    container_name: api-contract
     command: uvicorn main:app --host 0.0.0.0 --port 8011 --reload
     working_dir: /app
     ports:
-      - "8011:8011"
+      - "18011:8011"
     volumes:
-      - ./backend:/app
+      - ./services/api:/app
     env_file:
       - .env
+    environment:
+      OPENMONTAGE_PROVIDER_MODE: submodule
+      ARCHON_BASE_URL: http://archon:3000
+    networks:
+      - studio-stack_core
+
+  archon:
+    build:
+      context: ./third_party/archon
+      dockerfile: Dockerfile
+    container_name: archon-engine
+    profiles: ["orchestration"]
+    env_file:
+      - .env.archon-harness
+    environment:
+      ARCHON_DOCKER: "true"
+      DATABASE_URL: postgresql://postgres:postgres@archon-db:5432/archon
+      PORT: 3000
+    depends_on:
+      archon-db:
+        condition: service_healthy
+    ports:
+      - "13900:3000"
+    volumes:
+      - archon_engine_data:/.archon
+      - archon_user_home:/home/appuser
+    restart: unless-stopped
+    networks:
+      - studio-stack_core
+
+  shipfree:
+    build:
+      context: ./shipfree
+      dockerfile: docker/Dockerfile
+      args:
+        DATABASE_URL: postgresql://postgres:postgres@postgres:5432/shipfree
+        BETTER_AUTH_SECRET: studio-harness-shipfree-auth-secret
+    container_name: app-web
+    ports:
+      - "13000:3000"
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_APP_URL: http://localhost:13000
+      BETTER_AUTH_URL: http://localhost:13000
+      SERVICES_API_URL: http://api:8011
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/shipfree
+      BETTER_AUTH_SECRET: studio-harness-shipfree-auth-secret
+      EMAIL_PROVIDER: log
+      BILLING_ENABLED: "false"
+      EMAIL_VERIFICATION_ENABLED: "false"
+    depends_on:
+      - postgres
+      - api
+    networks:
+      - studio-stack_core
+
+  wkr-openmontage:
+    image: python:3.11-slim
+    container_name: openmontage-worker
+    working_dir: /workspace/third_party/openmontage
+    volumes:
+      - ./:/workspace
+    command:
+      - /bin/sh
+      - -lc
+      - python -c "import time; print('wkr-openmontage ready (submodule mounted)'); time.sleep(10**9)"
+    restart: unless-stopped
+    networks:
+      - studio-stack_core
+
+  kokoro-tts:
+    build:
+      context: ./third_party/kokoro
+      dockerfile: docker/cpu/Dockerfile
+    container_name: kokoro-tts
+    profiles: ["media"]
+    environment:
+      DOWNLOAD_MODEL: "false"
+      USE_GPU: "false"
+      DEVICE: cpu
+    ports:
+      - "18880:8880"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8880/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    networks:
+      - studio-stack_core
+
+  headroom-proxy:
+    build:
+      context: ./third_party/headroom
+    container_name: headroom-proxy
+    profiles: ["media"]
+    command: ["--host", "0.0.0.0"]
+    environment:
+      HEADROOM_HOST: 0.0.0.0
+    ports:
+      - "18787:8787"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8787/readyz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    depends_on:
+      - headroom-qdrant
+      - headroom-neo4j
+    restart: unless-stopped
+    networks:
+      - studio-stack_core
+
+  headroom-qdrant:
+    image: qdrant/qdrant:v1.17.1
+    container_name: headroom-qdrant
+    profiles: ["media"]
+    ports:
+      - "16333:6333"
+      - "16334:6334"
+    volumes:
+      - headroom_qdrant_data:/qdrant/storage
+    environment:
+      QDRANT__SERVICE__GRPC_PORT: 6334
+    restart: unless-stopped
+    networks:
+      - studio-stack_core
+
+  headroom-neo4j:
+    image: neo4j:5.26
+    container_name: headroom-neo4j
+    profiles: ["media"]
+    ports:
+      - "17474:7474"
+      - "17687:7687"
+    volumes:
+      - headroom_neo4j_data:/data
+    environment:
+      NEO4J_AUTH: neo4j/devpassword
+      NEO4J_PLUGINS: '["apoc"]'
+      NEO4J_apoc_export_file_enabled: "true"
+      NEO4J_apoc_import_file_enabled: "true"
+      NEO4J_apoc_import_file_use__neo4j__config: "true"
+    restart: unless-stopped
+    networks:
+      - studio-stack_core
+
+  archon-db:
+    image: postgres:16-alpine
+    container_name: archon-db
+    profiles: ["orchestration"]
+    environment:
+      POSTGRES_DB: archon
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - archon_db_data:/var/lib/postgresql/data
+    ports:
+      - "15433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d archon"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
     networks:
       - studio-stack_core
 
 networks:
   studio-stack_core:
     external: true
+
+volumes:
+  app_db_data:
+    name: postgres_harness_data
+  archon_db_data:
+  archon_engine_data:
+  archon_user_home:
+  headroom_qdrant_data:
+  headroom_neo4j_data:

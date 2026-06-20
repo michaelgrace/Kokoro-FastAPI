@@ -1,5 +1,7 @@
+import { CreditCard, Rocket, Settings, User } from 'lucide-react'
 import Link from 'next/link'
-import { CreditCard, Settings, User } from 'lucide-react'
+
+import IntakeTriggerCard from './intake-trigger-card'
 
 export default function DashboardPage() {
   return (
@@ -25,6 +27,16 @@ export default function DashboardPage() {
             Explore the billing system integration with better-auth payment plugins.
           </p>
         </Link>
+
+        <section className='rounded-lg border p-6 lg:col-span-2'>
+          <div className='flex items-center gap-3 mb-3'>
+            <div className='p-2 rounded-lg bg-primary/10 text-primary'>
+              <Rocket className='h-5 w-5' />
+            </div>
+            <h2 className='text-lg font-semibold'>Intake trigger</h2>
+          </div>
+          <IntakeTriggerCard />
+        </section>
 
         {/* Profile Card (placeholder) */}
         <div className='rounded-lg border p-6 opacity-60'>

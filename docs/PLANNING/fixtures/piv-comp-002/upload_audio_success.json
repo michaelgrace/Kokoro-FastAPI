@@ -1,0 +1,9 @@
+{
+    "route": "POST /files/upload/audio",
+    "status_code": 404,
+    "capture_state": "blocked",
+    "blocked_reason": "Knowledge base prerequisite unavailable in isolated runtime",
+    "observed_response": {
+        "detail": "Knowledge base runtime-kb-001 not found"
+    }
+}

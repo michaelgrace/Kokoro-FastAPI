@@ -1,0 +1,121 @@
+name: studio-devtools
+
+services:
+  archon-control-db:
+    image: postgres:16-alpine
+    container_name: archon-control-db
+    environment:
+      POSTGRES_DB: archon_control
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - archon_control_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d archon_control"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    networks:
+      - core
+
+  semgrep:
+    image: semgrep/semgrep:latest
+    container_name: semgrep
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+    entrypoint: ["/bin/sh", "-lc"]
+    command: ["semgrep --version; echo 'semgrep ready'; sleep infinity"]
+    restart: unless-stopped
+    networks:
+      - core
+
+  trivy:
+    image: aquasec/trivy:latest
+    container_name: trivy
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+      - trivy_cache:/root/.cache/trivy
+    entrypoint: ["/bin/sh", "-lc"]
+    command: ["trivy --version; echo 'trivy ready'; sleep infinity"]
+    restart: unless-stopped
+    networks:
+      - core
+
+  k6:
+    image: grafana/k6:latest
+    container_name: k6
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+    entrypoint: ["/bin/sh", "-lc"]
+    command: ["k6 version; echo 'k6 ready'; sleep infinity"]
+    restart: unless-stopped
+    networks:
+      - core
+
+  gitleaks:
+    image: zricethezav/gitleaks:latest
+    container_name: gitleaks
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+    entrypoint: ["/bin/sh", "-lc"]
+    command: ["gitleaks version; echo 'gitleaks ready'; sleep infinity"]
+    restart: unless-stopped
+    networks:
+      - core
+
+  archon-control:
+    image: ghcr.io/coleam00/archon:latest
+    container_name: archon-control
+    user: "1001:1001"
+    working_dir: /app
+    entrypoint: ["bun"]
+    command: ["run", "start"]
+    env_file:
+      - ./.env.archon-devtools
+    environment:
+      ARCHON_DOCKER: "true"
+      DATABASE_URL: postgresql://postgres:postgres@archon-control-db:5432/archon_control
+      PORT: 3000
+    depends_on:
+      archon-control-db:
+        condition: service_healthy
+    volumes:
+      - ./:/workspace/monorepo-0
+      - archon_control_data:/.archon
+      - archon_control_user_home:/home/appuser
+    ports:
+      - "3900:3000"
+    restart: unless-stopped
+    networks:
+      - core
+
+  drawio-skill:
+    image: python:3.12-slim
+    container_name: drawio-skill
+    working_dir: /workspace/third_party/drawio-skill
+    volumes:
+      - ./:/workspace
+    entrypoint: ["/bin/sh", "-lc"]
+    command:
+      [
+        "python --version; echo 'drawio-skill ready (run scripts/* for codebase visualization)'; sleep infinity"
+      ]
+    restart: unless-stopped
+    networks:
+      - core
+
+networks:
+  core:
+    external: true
+    name: studio-stack_core
+
+volumes:
+  trivy_cache:
+  archon_control_db_data:
+  archon_control_data:
+  archon_control_user_home:

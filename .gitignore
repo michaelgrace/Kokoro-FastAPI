@@ -30,3 +30,14 @@ Thumbs.db
 .coverage
 htmlcov/
 .pytest_cache/
+
+# Local runtime and generated artifacts
+.archon/
+artifacts/
+shipfree/artifacts/
+shipfree/test-results/
+gitleaks-report.json
+.env.archon-control
+.env.archon-devtools
+.env.archon-harness
+third_party/_kokoro_local_snapshot/

@@ -1,5 +1,17 @@
 # MONOREPO-0 PHASE 1: FOUNDATION AND ARCHON DISCOVERY
 
+## Status
+
+Historical bootstrap prompt. Treat as archived guidance, not an active source of truth for current execution.
+
+Active canonical sources for agents:
+- `docs/CORE/00_PRECEDENCE.md`
+- `docs/CORE/10_PRODUCT_CONSTITUTION.md`
+- `docs/CORE/30_MVP_TARGET.md`
+- `docs/CORE/50_SECURITY_GATES.md`
+- `docs/CORE/60_DOCKER_STACK_SAFETY.md`
+- `docs/PLANNING/AGENT_EXECUTION_NOTES.md`
+
 You are my setup agent.
 
 This repository is freshly initialized.
@@ -160,7 +172,7 @@ Returns:
 
 Bind:
 
-0.0.0.0:8011
+0.0.0.0:18011
 
 Do not integrate Archon.
 
@@ -182,7 +194,7 @@ studio-stack-core
 
 Expose:
 
-8011
+18011
 
 Mount backend source for development.
 

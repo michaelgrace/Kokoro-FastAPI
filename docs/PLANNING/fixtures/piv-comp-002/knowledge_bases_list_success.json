@@ -1,0 +1,8 @@
+{
+    "route": "GET /knowledge-bases",
+    "status_code": 200,
+    "response": {
+        "items": [],
+        "total": 0
+    }
+}

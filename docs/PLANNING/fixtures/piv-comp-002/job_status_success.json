@@ -1,0 +1,22 @@
+{
+    "route": "GET /jobs/{job_id}",
+    "status_code": 200,
+    "response": {
+        "id": "8430aa01-8e96-4bbd-8cc0-c28b438b37f8",
+        "job_type": "video",
+        "input_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "status": "queued",
+        "kb_id": null,
+        "requested_at": "2026-06-15T01:51:42.129978+00:00",
+        "started_at": null,
+        "finished_at": null,
+        "error_message": null,
+        "requested": 1,
+        "enumerated": 0,
+        "new_found": 0,
+        "duplicates_skipped": 0,
+        "downloaded": 0,
+        "remaining_new": 0,
+        "message": null
+    }
+}

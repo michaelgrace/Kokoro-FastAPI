@@ -1,0 +1,11 @@
+{
+    "route": "POST /api/kb/chat",
+    "request": {
+        "kb_id": "runtime-kb-001",
+        "question": "hello"
+    },
+    "status_code": 400,
+    "error": {
+        "detail": "Please select a knowledge base to continue."
+    }
+}

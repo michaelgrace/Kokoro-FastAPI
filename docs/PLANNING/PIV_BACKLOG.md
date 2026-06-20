@@ -9,6 +9,44 @@
 - Current maintenance rule:
 	- Update status markers in both backlog files whenever issue state changes to keep adversarial review context current.
 
+## Vision Guardrail (Do Not Regress)
+
+- Product north-star: multi-user SaaS conversational video production with zero-to-near-zero edit output quality.
+- First flagship lane: talking-head generation, including the "Chloe vs History" proving flow.
+- Interface rule: keep API contracts stable, keep adapter contracts replaceable, keep orchestration deterministic.
+- Scaling rule: optimize for path-1 (talking-head) closure, then path-2 (composer scene and unique content generation) expansion.
+- Activation rule: Ragflow and Headroom are required scale capabilities for path-2 and must be integrated through first-party adapter seams.
+
+## Path Gating (Execution Order)
+
+### Path-1: Talking-Head First (Primary release lane)
+
+Acceptance gates:
+
+1. ShipFree intake interaction returns first-party run id and status URL through services API contract.
+2. Archon orchestration adapter returns mapped first-party lifecycle states (queued/running/completed/failed).
+3. OpenMontage production adapter returns deterministic artifact metadata for a fixed manifest fixture.
+4. End-to-end validation evidence is captured as a passing harness artifact for this lane.
+5. Security gates (Semgrep, Trivy, gitleaks) pass for lane-touching first-party files.
+
+Promotion rule:
+
+- Path-1 can be considered release-ready when all acceptance gates above are passing on current topology.
+
+### Path-2: Composer and Knowledge Expansion (Scale lane)
+
+Acceptance gates:
+
+1. Ragflow runtime is active and reachable via first-party adapter seam (no direct shell coupling).
+2. Transcript-to-retrieval formatting path is validated against first-party contract fixtures.
+3. Headroom compression is applied as optional pre-LLM stage with token-reduction and quality guard metrics.
+4. Composer content and scene generation loops run through deterministic orchestration contracts.
+5. Path-2 validation artifacts are captured separately from path-1 to avoid hidden regressions.
+
+Promotion rule:
+
+- Path-2 can be promoted after path-1 release readiness is stable and path-2 gates pass with reproducible evidence.
+
 ## Adversarial Review Snapshot
 
 Last updated: 2026-06-14
@@ -19,7 +57,7 @@ Last updated: 2026-06-14
 | PIV-HARNESS-002 | complete | README plus domain contract alignment in docs/CORE | 2026-06-14 |
 | PIV-HARNESS-003 | complete | third-party registry documented in docs/THIRD_PARTY_REGISTRY.md | 2026-06-14 |
 | PIV-MVP-001 | complete | story manifest schema and contract doc updated | 2026-06-14 |
-| PIV-MVP-002 | in progress | API intake/lifecycle contract is validated; ShipFree Playwright smoke now passes health + intake run-id visibility path, UI trigger still pending | 2026-06-18 |
+| PIV-MVP-002 | in progress | API intake/lifecycle contract is validated; ShipFree intake-shell trigger is now implemented via dashboard + API proxy routes, final closure pending fresh full validation evidence | 2026-06-18 |
 | PIV-MVP-003 | complete | transcript normalization contract validator passing and covered in e2e harness pass evidence | 2026-06-14 |
 | PIV-MVP-004 | complete | headroom compression contract validator passing and covered in e2e harness pass evidence | 2026-06-14 |
 | PIV-MVP-005 | complete | archon adapter contract/lifecycle validator passing and covered in e2e harness pass evidence | 2026-06-14 |
@@ -28,7 +66,7 @@ Last updated: 2026-06-14
 
 Sequencing note:
 - MVP-006 and MVP-007 were closed before final status reconciliation of MVP-003 through MVP-005 to prioritize deterministic adapter contracts and a reliable end-to-end validation gate.
-- MVP-002 remains in progress because API-side handshake is complete but ShipFree intake-shell trigger flow is still pending.
+- MVP-002 remains in progress until a fresh full validation pass is captured after the ShipFree intake-shell trigger implementation.
 
 ## Pending Workflow Additions
 

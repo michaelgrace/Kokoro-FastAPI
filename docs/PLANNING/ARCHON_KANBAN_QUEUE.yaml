@@ -1,0 +1,66 @@
+version: 1
+board: creators-studio-ai-mvp
+source: docs/PLANNING/github_issues_piv.ndjson
+workflow_defaults:
+  planner: archon-assist
+  implementer: archon-plan-to-pr
+  validator: archon-comprehensive-pr-review
+columns:
+  - backlog
+  - ready
+  - in_progress
+  - blocked
+  - review
+  - validated
+  - done
+items:
+  - piv_id: PIV-HARNESS-001
+    issue_key: GH-PIV-HARNESS-001
+    column: ready
+    suggested_workflow: archon-assist
+    branch: piv/harness-001-core-memory
+  - piv_id: PIV-HARNESS-002
+    issue_key: GH-PIV-HARNESS-002
+    column: backlog
+    suggested_workflow: archon-assist
+    branch: piv/harness-002-domain-contract
+  - piv_id: PIV-HARNESS-003
+    issue_key: GH-PIV-HARNESS-003
+    column: backlog
+    suggested_workflow: archon-assist
+    branch: piv/harness-003-third-party-registry
+  - piv_id: PIV-MVP-001
+    issue_key: GH-PIV-MVP-001
+    column: ready
+    suggested_workflow: archon-assist
+    branch: piv/mvp-001-story-manifest
+  - piv_id: PIV-MVP-002
+    issue_key: GH-PIV-MVP-002
+    column: backlog
+    suggested_workflow: archon-plan-to-pr
+    branch: piv/mvp-002-shipfree-intake
+  - piv_id: PIV-MVP-003
+    issue_key: GH-PIV-MVP-003
+    column: backlog
+    suggested_workflow: archon-plan-to-pr
+    branch: piv/mvp-003-transcription-ragflow
+  - piv_id: PIV-MVP-004
+    issue_key: GH-PIV-MVP-004
+    column: backlog
+    suggested_workflow: archon-plan-to-pr
+    branch: piv/mvp-004-headroom-compression
+  - piv_id: PIV-MVP-005
+    issue_key: GH-PIV-MVP-005
+    column: backlog
+    suggested_workflow: archon-plan-to-pr
+    branch: piv/mvp-005-archon-adapter
+  - piv_id: PIV-MVP-006
+    issue_key: GH-PIV-MVP-006
+    column: backlog
+    suggested_workflow: archon-plan-to-pr
+    branch: piv/mvp-006-openmontage-adapter
+  - piv_id: PIV-MVP-007
+    issue_key: GH-PIV-MVP-007
+    column: backlog
+    suggested_workflow: archon-comprehensive-pr-review
+    branch: piv/mvp-007-e2e-validation

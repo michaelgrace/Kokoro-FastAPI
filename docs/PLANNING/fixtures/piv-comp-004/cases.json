@@ -1,0 +1,52 @@
+{
+    "version": "0.1.0",
+    "cases": [
+        {
+            "id": "script_job_status_success",
+            "format": "script",
+            "source_fixture_path": "docs/PLANNING/fixtures/piv-comp-002/job_status_success.json",
+            "expected": {
+                "status_code": 200,
+                "response_fields": [
+                    "id",
+                    "status",
+                    "job_type"
+                ]
+            }
+        },
+        {
+            "id": "course_kb_list_success",
+            "format": "course",
+            "source_fixture_path": "docs/PLANNING/fixtures/piv-comp-002/knowledge_bases_list_success.json",
+            "expected": {
+                "status_code": 200,
+                "response_fields": [
+                    "items",
+                    "total"
+                ]
+            }
+        },
+        {
+            "id": "pdf_upload_document_error",
+            "format": "pdf",
+            "source_fixture_path": "docs/PLANNING/fixtures/piv-comp-002/upload_document_error.json",
+            "expected": {
+                "status_code": 404,
+                "error_fields": [
+                    "detail"
+                ]
+            }
+        },
+        {
+            "id": "rewrite_content_generate_error",
+            "format": "rewrite",
+            "source_fixture_path": "docs/PLANNING/fixtures/piv-comp-002/content_generate_error.json",
+            "expected": {
+                "status_code": 400,
+                "error_fields": [
+                    "detail"
+                ]
+            }
+        }
+    ]
+}

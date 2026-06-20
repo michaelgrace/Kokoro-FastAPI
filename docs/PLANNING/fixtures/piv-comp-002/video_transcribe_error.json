@@ -1,0 +1,7 @@
+{
+    "route": "POST /videos/{video_id}/transcribe",
+    "status_code": 404,
+    "error": {
+        "detail": "Video not found"
+    }
+}

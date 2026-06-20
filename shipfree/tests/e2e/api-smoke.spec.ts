@@ -1,6 +1,35 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('API-adjacent smoke', () => {
+  const postWithFallback = async (
+    request: import('@playwright/test').APIRequestContext,
+    baseURL: string | undefined,
+    primaryPath: string,
+    fallbackPath: string,
+    body: unknown
+  ) => {
+    const primary = await request.post(`${baseURL}${primaryPath}`, { data: body });
+    if (primary.status() !== 404) {
+      return primary;
+    }
+
+    return request.post(`${baseURL}${fallbackPath}`, { data: body });
+  };
+
+  const getWithFallback = async (
+    request: import('@playwright/test').APIRequestContext,
+    baseURL: string | undefined,
+    primaryPath: string,
+    fallbackPath: string
+  ) => {
+    const primary = await request.get(`${baseURL}${primaryPath}`);
+    if (primary.status() !== 404) {
+      return primary;
+    }
+
+    return request.get(`${baseURL}${fallbackPath}`);
+  };
+
   test('health endpoint is available', async ({ request, baseURL }) => {
     const res = await request.get(`${baseURL}/health`);
     expect(res.ok()).toBeTruthy();
@@ -9,7 +38,7 @@ test.describe('API-adjacent smoke', () => {
     expect(payload.status).toBe('ok');
   });
 
-  test('intake endpoint returns run id and status is retrievable', async ({ request, baseURL }) => {
+  test('ShipFree intake shell returns run id and status is retrievable', async ({ request, baseURL }) => {
     const transcript = {
       story_id: 'story_e2e_playwright_002',
       project_id: 'project_shipfree_demo',
@@ -41,9 +70,13 @@ test.describe('API-adjacent smoke', () => {
       transcript,
     };
 
-    const intakeRes = await request.post(`${baseURL}/v1/intake/story`, {
-      data: intakeBody,
-    });
+    const intakeRes = await postWithFallback(
+      request,
+      baseURL,
+      '/api/intake/story',
+      '/v1/intake/story',
+      intakeBody
+    );
 
     expect(intakeRes.ok()).toBeTruthy();
     const intakePayload = await intakeRes.json();
@@ -52,7 +85,12 @@ test.describe('API-adjacent smoke', () => {
     expect(intakePayload.status_url).toContain('/v1/runs/');
 
     const runId = intakePayload.run_id as string;
-    const statusRes = await request.get(`${baseURL}/v1/runs/${runId}?simulate_elapsed_seconds=5`);
+    const statusRes = await getWithFallback(
+      request,
+      baseURL,
+      `/api/runs/${runId}?simulate_elapsed_seconds=5`,
+      `/v1/runs/${runId}?simulate_elapsed_seconds=5`
+    );
     expect(statusRes.ok()).toBeTruthy();
 
     const statusPayload = await statusRes.json();

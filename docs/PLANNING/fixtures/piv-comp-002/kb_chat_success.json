@@ -1,0 +1,9 @@
+{
+    "route": "POST /api/kb/chat",
+    "status_code": 400,
+    "capture_state": "blocked",
+    "blocked_reason": "Runtime knowledge base unavailable (RAGFlow dataset creation dependency failed), so chat cannot resolve kb context",
+    "observed_response": {
+        "detail": "Please select a knowledge base to continue."
+    }
+}

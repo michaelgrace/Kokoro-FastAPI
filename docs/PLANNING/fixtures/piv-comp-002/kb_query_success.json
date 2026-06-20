@@ -1,0 +1,9 @@
+{
+    "route": "POST /api/kb/query",
+    "status_code": 404,
+    "capture_state": "blocked",
+    "blocked_reason": "No runtime knowledge base available because /knowledge-bases creation fails with upstream RAGFlow dependency (502)",
+    "observed_response": {
+        "detail": "Knowledge base not found"
+    }
+}
