@@ -40,6 +40,7 @@ curl http://127.0.0.1:13000
 ## Validation checks
 
 ```powershell
+pwsh -File scripts/validation/preflight_submodule_clean.ps1
 python services/api/tests/validate_archon_adapter_contract.py
 python services/api/tests/validate_archon_engine_integration.py
 ```
@@ -86,6 +87,14 @@ python services/api/tests/validate_archon_engine_integration.py
 3. Run health checks and both validation checks.
 4. Run one end-to-end smoke flow through `api` contract endpoint(s).
 5. Record any required compatibility patch in `docs/THIRD_PARTY_REGISTRY.md`.
+
+## Submodule drift and stash policy
+
+- Local edits inside `third_party/*` submodules are treated as drift unless they are part of an intentional upstream/fork workflow.
+- Temporary stash usage is allowed only as short-lived local safety during active recovery work.
+- No stash entries may remain after validation sign-off (`git -C <submodule> stash list` must be empty).
+- Pre-discovery and pre-release gates require clean submodule status (`git submodule status --recursive`) and clean submodule worktrees (`git -C <submodule> status --short`).
+- If a third-party change is required long-term, pin a fork or upstream commit and update `.gitmodules`/submodule pointer instead of keeping local uncommitted patches.
 
 ## Data safety notes
 

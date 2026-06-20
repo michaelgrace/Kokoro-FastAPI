@@ -5,6 +5,7 @@
 - `docs/PLANNING/github_issues_piv.ndjson` - machine-postable issue payloads
 - `docs/PLANNING/ARCHON_KANBAN_QUEUE.yaml` - kanban-ready queue seed
 - `docs/PLANNING/AGENT_EXECUTION_NOTES.md` - concise multi-agent handoff notes
+- `docs/PLANNING/CODEGRAPH_ARCHON_DISCOVERY_WORKFLOW.md` - CodeGraph-first, Archon-driven discovery execution order
 - `scripts/planning/post_piv_issues.ps1` - GitHub issue posting helper
 
 ## Post issues to GitHub
