@@ -36,6 +36,18 @@ codegraph affected services/api/adapters/archon_adapter.py --json
 
 Store outputs under `artifacts/validation/` for traceability.
 
+### 3.5 Generate first human visual
+
+```powershell
+python scripts/validation/generate_intake_archon_mermaid.py
+```
+
+Output artifact:
+
+- `artifacts/validation/intake-archon-flow.mmd`
+
+This file is a focused, human-readable flow map for intake to orchestration and run-status tracking.
+
 ### 4. Run Archon discovery workflows
 
 Use Archon to execute path and use-case discovery on top of CodeGraph findings:
