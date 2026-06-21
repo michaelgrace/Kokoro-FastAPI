@@ -109,18 +109,65 @@ services:
     networks:
       - core
 
-  codegraph:
-    image: node:22-bookworm-slim
-    container_name: codegraph
-    working_dir: /workspace
+  agentmemory:
+    build:
+      context: ./docker/agentmemory
+      args:
+        AGENTMEMORY_VERSION: 0.9.27
+        III_VERSION: 0.11.2
+        III_SDK_VERSION: 0.11.2
+    container_name: agentmemory
+    environment:
+      HOME: /data
+      III_REST_PORT: 3911
+      III_STREAM_PORT: 3912
+      III_VIEWER_PORT: 3913
+      III_ENGINE_PORT: 49134
+      AGENTMEMORY_III_CONFIG: /opt/agentmemory/node_modules/@agentmemory/agentmemory/dist/iii-config.yaml
+      AGENTMEMORY_AUTO_COMPRESS: "false"
+      AGENTMEMORY_INJECT_CONTEXT: "false"
+      CONSOLIDATION_ENABLED: "false"
+      GRAPH_EXTRACTION_ENABLED: "false"
+      AGENTMEMORY_TOOLS: core
     volumes:
-      - ./:/workspace
-      - codegraph_npm_cache:/root/.npm
-    entrypoint: ["/bin/bash", "-lc"]
-    command:
-      [
-        "npm --global --no-fund --no-audit install @colbymchenry/codegraph@latest; codegraph --version; echo 'codegraph ready (run codegraph init inside /workspace)'; sleep infinity"
-      ]
+      - agentmemory_data:/data
+    ports:
+      - "3911:3911"
+      - "3912:3912"
+      - "3913:3914"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3911/agentmemory/livez >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+    networks:
+      - core
+
+  codebase-memory-mcp:
+    build:
+      context: ./docker/codebase-memory-mcp
+      args:
+        CBM_VERSION: v0.8.1
+    container_name: codebase-memory-mcp
+    working_dir: /workspace
+    entrypoint: ["/bin/sh", "-lc"]
+    command: ["socat TCP-LISTEN:9748,fork,bind=0.0.0.0 TCP:127.0.0.1:9749 & tail -f /dev/null | codebase-memory-mcp --ui=true --port=9749"]
+    environment:
+      CBM_CACHE_DIR: /data
+      CBM_LOG_LEVEL: info
+    volumes:
+      - codebase_memory_mcp_data:/data
+      - codebase_memory_mcp_workspace:/workspace
+    ports:
+      - "9749:9748"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9749 >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
     restart: unless-stopped
     networks:
       - core
@@ -132,7 +179,9 @@ networks:
 
 volumes:
   trivy_cache:
-  codegraph_npm_cache:
+  agentmemory_data:
+  codebase_memory_mcp_data:
+  codebase_memory_mcp_workspace:
   archon_control_db_data:
   archon_control_data:
   archon_control_user_home:
