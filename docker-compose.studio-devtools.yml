@@ -109,6 +109,22 @@ services:
     networks:
       - core
 
+  codegraph:
+    image: node:22-bookworm-slim
+    container_name: codegraph
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+      - codegraph_npm_cache:/root/.npm
+    entrypoint: ["/bin/bash", "-lc"]
+    command:
+      [
+        "npm --global --no-fund --no-audit install @colbymchenry/codegraph@latest; codegraph --version; echo 'codegraph ready (run codegraph init inside /workspace)'; sleep infinity"
+      ]
+    restart: unless-stopped
+    networks:
+      - core
+
 networks:
   core:
     external: true
@@ -116,6 +132,7 @@ networks:
 
 volumes:
   trivy_cache:
+  codegraph_npm_cache:
   archon_control_db_data:
   archon_control_data:
   archon_control_user_home:

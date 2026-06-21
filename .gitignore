@@ -41,3 +41,4 @@ gitleaks-report.json
 .env.archon-devtools
 .env.archon-harness
 third_party/_kokoro_local_snapshot/
+.codegraph/
