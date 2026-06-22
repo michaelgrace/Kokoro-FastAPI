@@ -89,6 +89,48 @@ services:
     networks:
       - studio-stack_core
 
+  agent-native:
+    build:
+      context: .
+      dockerfile: docker/agent-native/Dockerfile
+    container_name: agent-native
+    ports:
+      - "13110:3000"
+    environment:
+      AGENT_NATIVE_CORE_VERSION: 0.66.2
+      AGENT_NATIVE_TEMPLATE: chat
+      AGENT_NATIVE_APP_NAME: agent-native-app
+      AGENT_NATIVE_PORT: 3000
+      SERVICES_API_URL: http://api:8011
+    depends_on:
+      - api
+    volumes:
+      - agent_native_workspace:/workspace
+    restart: unless-stopped
+    networks:
+      - studio-stack_core
+
+  agent-native-calendar:
+    build:
+      context: .
+      dockerfile: docker/agent-native/Dockerfile
+    container_name: agent-native-calendar
+    ports:
+      - "13111:3000"
+    environment:
+      AGENT_NATIVE_CORE_VERSION: 0.66.2
+      AGENT_NATIVE_TEMPLATE: calendar
+      AGENT_NATIVE_APP_NAME: agent-native-calendar-app
+      AGENT_NATIVE_PORT: 3000
+      SERVICES_API_URL: http://api:8011
+    depends_on:
+      - api
+    volumes:
+      - agent_native_calendar_workspace:/workspace
+    restart: unless-stopped
+    networks:
+      - studio-stack_core
+
   wkr-openmontage:
     image: python:3.11-slim
     container_name: openmontage-worker
@@ -210,5 +252,7 @@ volumes:
   archon_db_data:
   archon_engine_data:
   archon_user_home:
+  agent_native_workspace:
+  agent_native_calendar_workspace:
   headroom_qdrant_data:
   headroom_neo4j_data:

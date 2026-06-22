@@ -19,3 +19,6 @@
 [submodule "third_party/kokoro"]
 	path = third_party/kokoro
 	url = https://github.com/remsky/Kokoro-FastAPI.git
+[submodule "third_party/agent-native"]
+	path = third_party/agent-native
+	url = https://github.com/BuilderIO/agent-native.git
