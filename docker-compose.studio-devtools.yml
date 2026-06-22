@@ -1,6 +1,39 @@
 name: studio-devtools
 
 services:
+  container-use:
+    build:
+      context: ./docker/container-use
+      args:
+        CONTAINER_USE_VERSION: v0.4.2
+        SUPERGATEWAY_VERSION: 3.4.3
+    container_name: container-use
+    working_dir: /workspace/monorepo-0
+    environment:
+      HOME: /data
+      CONTAINER_USE_CONFIG_DIR: /data/container-use
+      REPO_ROOT: /workspace/monorepo-0
+      SUPERGATEWAY_PORT: 8000
+      SUPERGATEWAY_STREAMABLE_HTTP_PATH: /mcp
+      SUPERGATEWAY_HEALTH_ENDPOINT: /healthz
+      SUPERGATEWAY_LOG_LEVEL: info
+    ports:
+      - "3810:8000"
+    volumes:
+      - container_use_data:/data
+      - container_use_workspace:/workspace
+      - /var/run/docker.sock:/var/run/docker.sock
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/healthz >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+    networks:
+      - core
+      - container_use
+
   archon-control-db:
     image: postgres:16-alpine
     container_name: archon-control-db
@@ -176,10 +209,15 @@ networks:
   core:
     external: true
     name: studio-stack_core
+  container_use:
+    external: true
+    name: studio-container-use
 
 volumes:
   trivy_cache:
   agentmemory_data:
+  container_use_data:
+  container_use_workspace:
   codebase_memory_mcp_data:
   codebase_memory_mcp_workspace:
   archon_control_db_data:

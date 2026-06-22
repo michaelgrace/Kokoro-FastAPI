@@ -4,12 +4,14 @@ from typing import Literal
 from fastapi import Body, FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
 
+from adapters.container_use_adapter import get_gateway_status, list_gateway_tools
 from adapters.archon_adapter import ArchonPolicyError, advance_lifecycle_status, get_archon_run_status, trigger_archon_run
 from adapters.headroom_compression import compress_chunks
 from adapters.openmontage_adapter import OpenMontageAdapterError, produce_talking_head_metadata
 from composer.contracts.jobs import JobCreateRequest, JobCreateResponse, JobStatusResponse
 from composer.jobs_service import JobsServiceNotFoundError, build_jobs_service
 from adapters.ragflow_normalization import normalize_transcript
+from workers.container_use_worker import ContainerUseWorkerError
 
 app = FastAPI(title="Monorepo Backend", version="0.1.0")
 
@@ -68,6 +70,22 @@ JOBS_SERVICE = build_jobs_service()
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/v1/devtools/container-use/health")
+def container_use_gateway_health() -> dict[str, str | bool]:
+    return get_gateway_status()
+
+
+@app.get("/v1/devtools/container-use/tools")
+def container_use_gateway_tools() -> dict[str, object]:
+    try:
+        return list_gateway_tools()
+    except ContainerUseWorkerError as exc:
+        raise HTTPException(
+            status_code=502,
+            detail={"code": "container_use_gateway_error", "message": str(exc)},
+        ) from exc
 
 
 @app.post("/v1/intake/story", response_model=StoryIntakeResponse)
