@@ -22,6 +22,13 @@
 - `services/api/adapters/openmontage`
 - `services/api/adapters/ragflow`
 - `services/api/adapters/headroom`
+- `packages/composer/api/services/ytdlp_service_client.py` -> `services/ytdlp-wrapper`
+
+## yt-dlp decoupling rule
+
+1. `third_party/yt-dlp` is the pinned upstream source-of-truth.
+2. Composer and other first-party APIs must call yt-dlp through the isolated wrapper service (`services/ytdlp-wrapper`), not by embedding upstream source trees.
+3. Keep first-party contract behavior stable regardless of yt-dlp wrapper implementation details.
 
 ## Archon dual-plane model
 

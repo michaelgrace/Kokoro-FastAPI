@@ -22,3 +22,6 @@
 [submodule "third_party/agent-native"]
 	path = third_party/agent-native
 	url = https://github.com/BuilderIO/agent-native.git
+[submodule "third_party/yt-dlp"]
+	path = third_party/yt-dlp
+	url = https://github.com/yt-dlp/yt-dlp.git
