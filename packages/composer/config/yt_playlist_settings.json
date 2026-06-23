@@ -1,0 +1,48 @@
+{
+  "rate_limiting": {
+    "transcript_check_delay_seconds": 1.5,
+    "download_delay_seconds": 300,
+    "max_concurrent_checks": 5,
+    "comment": "transcript_check_delay: Seconds between transcript availability checks. download_delay: Seconds between actual downloads (5 min = 300s)"
+  },
+  
+  "quota": {
+    "daily_enumeration_limit": 10,
+    "daily_download_limit": 20,
+    "max_queue_size": 20,
+    "allow_queue_topping": true,
+    "update_channel_cooldown_days": 14,
+    "queue_process_interval_hours": 3,
+    "default_enumeration_limit": 50,
+    "comment": "daily_enumeration_limit: Max channel update queries per day (10). daily_download_limit: Max videos downloaded per day (20). max_queue_size: Queue capacity. update_channel_cooldown_days: Days between channel updates (14). queue_process_interval_hours: Hours between queue processing (3). default_enumeration_limit: Videos fetched per channel update (50)"
+  },
+  
+  "auto_refresh": {
+    "enabled": true,
+    "default_interval_hours": 168,
+    "check_on_startup": false,
+    "comment": "enabled: Auto-check sources for new uploads. default_interval_hours: How often to check (168 = 7 days). check_on_startup: Run refresh check when API starts"
+  },
+  
+  "ui": {
+    "default_filter": "in_kb",
+    "show_rejected_by_default": false,
+    "sort_priority": ["manual_transcript", "auto_transcript", "no_transcript"],
+    "items_per_page": 50,
+    "comment": "default_filter: Initial filter when opening KB (in_kb, available, queued). show_rejected_by_default: Show rejected videos without enabling filter. sort_priority: Order videos by transcript availability"
+  },
+  
+  "processing": {
+    "retry_failed_downloads": true,
+    "max_retries": 3,
+    "retry_delay_minutes": 30,
+    "comment": "retry_failed_downloads: Automatically retry failed downloads. max_retries: Max retry attempts. retry_delay_minutes: Wait time between retries"
+  },
+  
+  "notifications": {
+    "notify_on_new_uploads": false,
+    "notify_on_queue_complete": false,
+    "notify_on_daily_quota_reached": false,
+    "comment": "Future feature: notify users via email/webhook"
+  }
+}

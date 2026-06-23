@@ -1,0 +1,10 @@
+Alembic migrations directory.
+
+Important:
+- The Alembic config for Composer lives at `api/alembic.ini`.
+- In Docker images, that path is `/app/api/alembic.ini`.
+- Production must run `alembic -c /app/api/alembic.ini upgrade head` against the same DB that the API uses.
+
+Notes:
+- Files like `add_tracking_fields.py` and `add_duration_field.py` are legacy/ad-hoc helpers.
+	They are not part of Alembic's revision chain and should not be relied on for deployments.

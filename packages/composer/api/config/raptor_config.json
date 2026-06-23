@@ -1,0 +1,15 @@
+{
+    "_comment": "RAPTOR (Recursive Abstractive Processing for Tree-Organized Retrieval) Settings",
+    "_description": "Controls hierarchical summarization for improved retrieval on overview queries",
+    "_admin_notes": "Adjust these settings as KB grows. Increase max_cluster for larger KBs. Change random_seed if clustering results seem suboptimal.",
+    "enabled": true,
+    "prompt": "Summarize this personal development and coaching content while preserving:\n- Core teachings, key concepts, and wisdom\n- Specific practices, exercises, and actionable steps\n- Week/lesson/module references (e.g., 'Week 7', 'Module 3')\n- Emotional themes and transformational insights\n- Stories, metaphors, and analogies used\n- Frameworks and mental models presented\n\nBe precise with numbers, dates, and specific instructions.\nMaintain the supportive, empowering coaching tone.\n\nContent:\n{cluster_content}\n\nSummary:",
+    "max_token": 384,
+    "_max_token_notes": "Maximum tokens per cluster summary. 384 preserves teaching nuance. Range: 128-512. Increase for richer summaries.",
+    "threshold": 0.1,
+    "_threshold_notes": "Similarity threshold for clustering. 0.1 = broad clustering (comprehensive). 0.3-0.5 = tighter, more specific clusters.",
+    "max_cluster": 64,
+    "_max_cluster_notes": "Maximum clusters to create. 64 good for 12-week course. Increase to 128+ as KB grows significantly.",
+    "random_seed": 42,
+    "_random_seed_notes": "Controls clustering reproducibility. 42 = consistent results. Change if clustering seems suboptimal. 0 = random each time."
+}

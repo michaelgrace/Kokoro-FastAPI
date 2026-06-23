@@ -1,0 +1,5 @@
+Team Retro Notes:
+- Improve deployment pipeline reliability.
+- Reduce image build times via layer caching.
+- Add automated test coverage for docling normalization edge cases.
+- Plan integration with Ragflow ingestion.

@@ -1,0 +1,12 @@
+.pulseDelay200 {
+  animation-delay: 0.2s;
+}
+
+.pulseDelay400 {
+  animation-delay: 0.4s;
+}
+
+.scriptReadingTypography {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  word-spacing: 0.05em;
+}

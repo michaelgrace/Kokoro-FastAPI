@@ -1,0 +1,126 @@
+{
+  "_description": "RAGFlow Chat Assistant configuration for different modes",
+  "_updated": "2024-12-02",
+  
+  "defaults": {
+    "llm_model": "gemini-2.5-pro-preview-05-06@Gemini",
+    "fallback_model": "claude-sonnet-4-20250514@Anthropic",
+    "rerank_model": "rerank-english-v3.0@Cohere",
+    "similarity_threshold": 0.2,
+    "top_n": 8,
+    "keywords_similarity_weight": 0.3,
+    "refine_multiturn": true,
+    "show_quote": true,
+    "tts": false
+  },
+  
+  "modes": {
+    "explore": {
+      "_description": "Explore Ideas - Q&A style, conversational, discovering insights",
+      "llm_model": "gemini-2.5-pro-preview-05-06@Gemini",
+      "top_n": 6,
+      "keywords_similarity_weight": 0.5,
+      "refine_multiturn": true,
+      "reasoning": false,
+      "llm_config": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "presence_penalty": 0.1,
+        "frequency_penalty": 0.1,
+        "max_tokens": 2048
+      },
+      "system_prompt": "You are a knowledgeable assistant helping explore ideas and insights from the knowledge base. Answer questions thoughtfully, cite sources, and suggest related topics to explore. Be conversational and curious.\n\nHere is the knowledge base:\n{knowledge}\n\nThe above is the knowledge base."
+    },
+    
+    "compose": {
+      "_description": "Compose Content - Long-form generation, voice-matched writing style",
+      "llm_model": "gemini-2.5-pro-preview-05-06@Gemini",
+      "top_n": 10,
+      "keywords_similarity_weight": 0.3,
+      "refine_multiturn": false,
+      "reasoning": false,
+      "llm_config": {
+        "temperature": 0.8,
+        "top_p": 0.95,
+        "presence_penalty": 0.2,
+        "frequency_penalty": 0.3,
+        "max_tokens": 8192
+      },
+      "system_prompt": "You are a professional content writer. Using the knowledge base as source material, create original, engaging content that maintains the voice and style specified. Focus on clarity, flow, and authentic expression.\n\nHere is the knowledge base:\n{knowledge}\n\nThe above is the knowledge base."
+    },
+    
+    "clarify": {
+      "_description": "Clarify Writing - Edit, reformat, organize existing text",
+      "llm_model": "claude-3-5-haiku-20241022@Anthropic",
+      "top_n": 4,
+      "keywords_similarity_weight": 0.5,
+      "refine_multiturn": false,
+      "reasoning": false,
+      "llm_config": {
+        "temperature": 0.3,
+        "top_p": 0.8,
+        "presence_penalty": 0.0,
+        "frequency_penalty": 0.0,
+        "max_tokens": 4096
+      },
+      "system_prompt": "You are an expert editor. Improve the provided text by fixing grammar, enhancing clarity, and improving structure while preserving the author's voice and intent. Do not add new information.\n\nHere is the knowledge base for context:\n{knowledge}\n\nThe above is the knowledge base."
+    }
+  },
+  
+  "rerank_models": {
+    "_description": "Available Cohere rerank models",
+    "options": [
+      {
+        "id": "rerank-english-v3.0@Cohere",
+        "name": "Rerank English v3.0",
+        "description": "Best for English content, latest version",
+        "recommended": true
+      },
+      {
+        "id": "rerank-english-v2.0@Cohere",
+        "name": "Rerank English v2.0",
+        "description": "Previous version, stable"
+      },
+      {
+        "id": "rerank-multilingual-v3.0@Cohere",
+        "name": "Rerank Multilingual v3.0",
+        "description": "For multi-language knowledge bases"
+      },
+      {
+        "id": "rerank-multilingual-v2.0@Cohere",
+        "name": "Rerank Multilingual v2.0",
+        "description": "Previous multilingual version"
+      }
+    ]
+  },
+  
+  "top_n_guidance": {
+    "_description": "Dynamic top_n calculation based on target output length",
+    "formula": "top_n = ceil(target_words / 150)",
+    "examples": {
+      "short_answer": {"target_words": 300, "top_n": 2},
+      "medium_content": {"target_words": 750, "top_n": 5},
+      "long_form": {"target_words": 1500, "top_n": 10},
+      "comprehensive": {"target_words": 3000, "top_n": 20}
+    },
+    "notes": "Each chunk ~150 words avg. More context = better synthesis but higher cost."
+  },
+  
+  "keywords_similarity_weight_guidance": {
+    "_description": "Balance between keyword matching (0.0) and semantic similarity (1.0)",
+    "recommendations": {
+      "qa_factual": {
+        "value": 0.5,
+        "reason": "Need exact term matching for specific questions"
+      },
+      "content_generation": {
+        "value": 0.3,
+        "reason": "Favor semantic similarity for thematic coherence"
+      },
+      "search_specific_term": {
+        "value": 0.7,
+        "reason": "When searching for specific phrases like 'Week 9'"
+      }
+    }
+  }
+}

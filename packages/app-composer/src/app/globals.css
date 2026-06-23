@@ -1,0 +1,337 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  ::selection {
+    background-color: #ffbe18;
+    color: #000000;
+  }
+}
+
+html,
+body {
+  height: 100%;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 0 0% 98%;
+    --card: 222 47% 11%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+/* Producer Theme Variables - Dark Mode (COPILOT EXACT COLORS) */
+.dark {
+  /* Copilot color scheme - subtle contrast throughout #151A28 */
+  --producer-bg-primary: #151A28;      /* Main content - Copilot exact */
+  --producer-bg-secondary: #151A28;    /* Sidebars (DARKER) - Copilot sidebar */
+  --producer-bg-tertiary: #242B3D;     /* Tertiary elements - very subtle lighter */
+  --producer-input: #151A28;           /* Input fields - subtle darker than main */
+  --producer-text-primary: #ffffff;
+  --producer-text-secondary: #ffffff;
+  --producer-text-muted: #94A3B8;      /* slate-400 */
+  --producer-card: #151A28;            /* Cards - barely lighter than bg-primary */
+  --producer-hover: #2A3248;           /* Hover - subtle shift */
+  --producer-blue: #3b82f6;
+  --producer-blue-hover: #60a5fa;
+  --producer-blue-bg: #1e3a5f;
+  --producer-border: #2A3248;          /* Borders - very subtle */
+  --producer-upload: #1C2338;
+  --producer-upload-hover: #242B3D;
+  --producer-preview-bg: #242B3D;
+  --producer-preview-icon: #64748B;    /* slate-500 */
+}
+
+/* Producer Theme Variables - Light Mode */
+.light {
+  --producer-bg-primary: #fafafa;
+  --producer-bg-secondary: white;
+  --producer-bg-tertiary: #f5f5f5;
+  --producer-input: #ffffff;           /* Input fields - white in light mode */
+  --producer-text-primary: #0a0a0a;
+  --producer-text-secondary: #1a1a1a;
+  --producer-text-muted: #525252;
+  --producer-card: white;
+  --producer-hover: #f5f5f5;
+  --producer-blue: #0070f3;
+  --producer-blue-hover: #0060df;
+  --producer-blue-bg: #f0f7ff;
+  --producer-border: #e5e5e5;
+  --producer-upload: #fafafa;
+  --producer-upload-hover: #f0f7ff;
+  --producer-preview-bg: #e0e0e0;
+  --producer-preview-icon: #a0a0a0;
+  
+  /* Keep Composer-specific variables if needed later */
+  --composer-bg-primary: #fafafa;
+  --composer-bg-secondary: white;
+  --composer-bg-tertiary: #f5f5f5;
+  --composer-border-color: #e5e5e5;
+  --composer-text-primary: #0a0a0a;
+  --composer-text-secondary: #1a1a1a;
+  --composer-text-muted: #525252;
+  --composer-card-bg: white;
+  --composer-hover-bg: #f5f5f5;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    background-color: #151A28;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-color: #151A28;
+  }
+}
+
+/* Custom Range Slider Styling (Composer Sidebar) */
+input[type="range"].slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="range"].slider-thumb::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+}
+
+input[type="range"].slider-thumb::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+}
+
+/* Override Tailwind text-gray-400 for better visibility in dark mode */
+@layer utilities {
+  .dark .text-gray-400 {
+    color: rgb(219 225 235) !important;
+  }
+}
+
+/* Theme-aware input styling */
+@layer components {
+  /* Dark mode inputs */
+  .dark select,
+  .dark select option,
+  .dark textarea,
+  .dark input[type="text"],
+  .dark input[type="search"],
+  .dark input[type="email"],
+  .dark input[type="password"] {
+    background-color: var(--producer-input) !important;
+    color: var(--producer-text-primary) !important;
+  }
+  
+  /* Light mode inputs */
+  .light select,
+  .light select option,
+  .light textarea,
+  .light input[type="text"],
+  .light input[type="search"],
+  .light input[type="email"],
+  .light input[type="password"] {
+    background-color: var(--producer-input) !important;
+    color: var(--producer-text-primary) !important;
+  }
+  
+  /* Placeholders - theme aware */
+  .dark ::placeholder {
+    color: #94A3B8 !important;
+    opacity: 1 !important;
+  }
+  
+  .light ::placeholder {
+    color: #6b7280 !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Modern Scrollbar Styling - Copilot-style */
+.studio-textarea::-webkit-scrollbar {
+  width: 8px;
+}
+
+.studio-textarea::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 10px;
+}
+
+.studio-textarea::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.studio-textarea::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Firefox scrollbar */
+.studio-textarea {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+/* Global modern scrollbar for dark theme */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Typing cursor blink animation */
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Producer-specific utilities */
+.producer-simple-preview {
+  /* Desktop preview scaling */
+  width: 360px;
+  height: 640px;
+  transform-origin: top left;
+  transform: scale(0.6);
+}
+
+@media (max-width: 768px) {
+  .producer-simple-preview {
+    /* Mobile preview (no scaling needed) */
+    width: 100%;
+    height: auto;
+    transform: none;
+  }
+}
+
+.active\:scale-98:active {
+  transform: scale(0.98);
+}
+
+.mb-3 {
+  margin-bottom: 0.75rem;
+}
+
+/* Landing Page Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(20px, -20px);
+  }
+}
+
+@keyframes float-delayed {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-15px, 15px);
+  }
+}
+
+@keyframes float-delayed-2 {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(10px, 10px);
+  }
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 10s ease-in-out infinite 2s;
+}
+
+.animate-float-delayed-2 {
+  animation: float-delayed-2 12s ease-in-out infinite 4s;
+}

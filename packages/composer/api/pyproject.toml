@@ -1,0 +1,29 @@
+[project]
+name = "yt_sub_ingest_api"
+version = "0.1.0"
+description = "YouTube subtitle ingestion and enrichment API (FastAPI)"
+requires-python = ">=3.9"
+dependencies = [
+  "fastapi~=0.115.0",
+  "uvicorn[standard]~=0.30.0",
+  "sqlalchemy~=2.0",
+  "alembic~=1.13.0",
+  "psycopg[binary]~=3.1",
+  "pydantic~=2.9.0",
+  "pydantic-settings~=2.4.0",
+  "PyJWT[crypto]~=2.10.0",
+  "pysubs2~=1.6.0",
+  "nltk~=3.9",
+  "python-multipart~=0.0.9",
+  "requests>=2.31.0,<3.0.0",
+  "openai>=1.0.0,<2.0.0",
+  "anthropic>=0.39.0,<1.0.0",
+  "google-genai>=0.1.0,<1.0.0"
+]
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.alembic]
+script_location = "api/migrations"

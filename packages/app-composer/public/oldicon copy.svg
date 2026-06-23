@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 24 24">
+    <defs>
+        <!-- Circle gradient - UNCHANGED -->
+        <linearGradient id="copilotGradient" x1="75%" y1="0%" x2="25%" y2="100%">
+            <stop offset="0%" style="stop-color:#003366;stop-opacity:1" />
+            <stop offset="20%" style="stop-color:#0047AB;stop-opacity:1" />
+            <stop offset="40%" style="stop-color:#6A5ACD;stop-opacity:1" />
+            <stop offset="60%" style="stop-color:#FF6B9D;stop-opacity:1" />
+            <stop offset="80%" style="stop-color:#FF8C42;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#FFB627;stop-opacity:1" />
+        </linearGradient>
+
+        <!-- 
+        DIRECTIONAL GRADIENTS FOR EACH PETAL
+        Each petal has orange at center (12,12) flowing to dark blue at its tip
+        Gradient direction matches the petal's orientation
+        -->
+
+        <!-- TOP-LEFT PETAL - Orange at center, flows to upper-left (300°) -->
+        <linearGradient id="topleftPetalGradient" x1="75%" y1="93%" x2="75%" y2="7%">
+            <stop offset="0%" style="stop-color:#FFB627;stop-opacity:1" />
+            <stop offset="20%" style="stop-color:#FF8C42;stop-opacity:1" />
+            <stop offset="40%" style="stop-color:#FF6B9D;stop-opacity:1" />
+            <stop offset="60%" style="stop-color:#6A5ACD;stop-opacity:1" />
+            <stop offset="80%" style="stop-color:#0047AB;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#003366;stop-opacity:1" />
+        </linearGradient>
+
+        <!-- TOP PETAL - Orange at bottom (center) to blue at top -->
+        <linearGradient id="topPetalGradient" x1="75%" y1="100%" x2="75%" y2="0%">
+            <stop offset="0%" style="stop-color:#FFB627;stop-opacity:1" />
+            <stop offset="20%" style="stop-color:#FF8C42;stop-opacity:1" />
+            <stop offset="40%" style="stop-color:#FF6B9D;stop-opacity:1" />
+            <stop offset="60%" style="stop-color:#6A5ACD;stop-opacity:1" />
+            <stop offset="80%" style="stop-color:#0047AB;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#003366;stop-opacity:1" />
+        </linearGradient>
+
+        <!-- TOP-RIGHT PETAL - Orange at center, flows to upper-right (60°) -->
+        <linearGradient id="toprightPetalGradient" x1="75%" y1="93%" x2="75%" y2="7%">
+            <stop offset="0%" style="stop-color:#FFB627;stop-opacity:1" />
+            <stop offset="20%" style="stop-color:#FF8C42;stop-opacity:1" />
+            <stop offset="40%" style="stop-color:#FF6B9D;stop-opacity:1" />
+            <stop offset="60%" style="stop-color:#6A5ACD;stop-opacity:1" />
+            <stop offset="80%" style="stop-color:#0047AB;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#003366;stop-opacity:1" />
+        </linearGradient>
+
+        <!-- BOTTOM-RIGHT PETAL - Orange at center, flows to lower-right (120°) -->
+        <linearGradient id="bottomrightPetalGradient" x1="75%" y1="93%" x2="75%" y2="7%">
+            <stop offset="0%" style="stop-color:#FFB627;stop-opacity:1" />
+            <stop offset="20%" style="stop-color:#FF8C42;stop-opacity:1" />
+            <stop offset="40%" style="stop-color:#FF6B9D;stop-opacity:1" />
+            <stop offset="60%" style="stop-color:#6A5ACD;stop-opacity:1" />
+            <stop offset="80%" style="stop-color:#0047AB;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#003366;stop-opacity:1" />
+        </linearGradient>
+
+        <!-- BOTTOM PETAL - Orange at center to blue at tip (CORRECTED) -->
+        <linearGradient id="bottomPetalGradient" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" style="stop-color:#003366;stop-opacity:1" />
+            <stop offset="20%" style="stop-color:#0047AB;stop-opacity:1" />
+            <stop offset="40%" style="stop-color:#6A5ACD;stop-opacity:1" />
+            <stop offset="60%" style="stop-color:#FF6B9D;stop-opacity:1" />
+            <stop offset="80%" style="stop-color:#FF8C42;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#FFB627;stop-opacity:1" />
+        </linearGradient>
+
+        <!-- BOTTOM-LEFT PETAL - Orange at center, flows to lower-left (240°) -->
+        <linearGradient id="bottomleftPetalGradient" x1="25%" y1="93%" x2="25%" y2="7%">
+            <stop offset="0%" style="stop-color:#FFB627;stop-opacity:1" />
+            <stop offset="20%" style="stop-color:#FF8C42;stop-opacity:1" />
+            <stop offset="40%" style="stop-color:#FF6B9D;stop-opacity:1" />
+            <stop offset="60%" style="stop-color:#6A5ACD;stop-opacity:1" />
+            <stop offset="80%" style="stop-color:#0047AB;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#003366;stop-opacity:1" />
+        </linearGradient>
+
+        <!-- Top petal (0°) - 75% LENGTH - USING NEW GRADIENT -->
+        <path id="top" d="M 12 12 Q 11 7.25, 12 5.25 Q 13 7.25, 12 12 Z" fill="url(#topPetalGradient)"
+            stroke="url(#topPetalGradient)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- Top-right petal (60°) - 200% WIDER (double width) -->
+        <path id="topright" d="M 12 12 Q 8 6, 12 3 Q 16 6, 12 12 Z" fill="url(#toprightPetalGradient)"
+            stroke="url(#toprightPetalGradient)" stroke-width=".5" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- Bottom-right petal (120°) - 150% WIDER and SHORTER -->
+        <path id="bottomright" d="M 12 12 Q 9 8, 12 5 Q 15 8, 12 12 Z" fill="url(#bottomrightPetalGradient)"
+            stroke="url(#bottomrightPetalGradient)" stroke-width=".5" />
+
+        <!-- Bottom petal (180°) - 75% LENGTH (shorter but same shape) -->
+        <path id="bottom" d="M 12 12 Q 11 7.25, 12 6.25 Q 13 7.25, 12 12 Z" fill="url(#bottomPetalGradient)"
+            stroke="url(#bottomPetalGradient)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- Bottom-left petal (240°) - 150% WIDER and SHORTER -->
+        <path id="bottomleft" d="M 12 12 Q 9 8, 12 5 Q 15 8, 12 12 Z" fill="url(#bottomleftPetalGradient)"
+            stroke="url(#bottomleftPetalGradient)" stroke-width=".5" />
+
+        <!-- Top-left petal (300°) - 200% WIDER (double width) -->
+        <path id="topleft" d="M 12 12 Q 8 6, 12 3 Q 16 6, 12 12 Z" fill="url(#topleftPetalGradient)"
+            stroke="url(#topleftPetalGradient)" stroke-width=".5" stroke-linecap="round" stroke-linejoin="round" />
+    </defs>
+
+    <!-- Petals in correct z-index order: back to front -->
+    <!-- Bottom petals first (furthest back) -->
+    <use href="#bottom" transform="rotate(180 12 12)" />
+    <use href="#bottomleft" transform="rotate(240 12 12)" />
+    <use href="#bottomright" transform="rotate(120 12 12)" />
+
+    <!-- Top petals last (front) -->
+    <use href="#topleft" transform="rotate(300 12 12)" />
+    <use href="#top" />
+    <use href="#topright" transform="rotate(60 12 12)" />
+
+    <!-- Center circles with gradient - UNCHANGED -->
+    <circle cx="12" cy="11" r="9" fill="none" stroke="url(#copilotGradient)" stroke-width="1" />
+    
+</svg>

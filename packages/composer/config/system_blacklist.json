@@ -1,0 +1,88 @@
+{
+    "blacklist": [
+        {
+            "term": "delve",
+            "reason": "Overused AI writing pattern - use 'explore', 'examine', 'investigate' instead"
+        },
+        {
+            "term": "realm",
+            "reason": "Generic AI filler word - be more specific about the domain/field"
+        },
+        {
+            "term": "journey",
+            "reason": "Clich\u00e9 metaphor in AI content - describe the actual process"
+        },
+        {
+            "term": "tapestry",
+            "reason": "Overused metaphor - describe connections more concretely"
+        },
+        {
+            "term": "deep dive",
+            "reason": "Buzzword - use 'detailed analysis', 'comprehensive look', or 'thorough examination'"
+        },
+        {
+            "term": "game-changer",
+            "reason": "Marketing clich\u00e9 - describe specific impact instead"
+        },
+        {
+            "term": "revolutionary",
+            "reason": "Hyperbolic - show don't tell"
+        },
+        {
+            "term": "What if I told you",
+            "reason": "Overly used phase used by ChatGPT 3 and 4 series"
+        },
+        {
+            "term": "In conclusion",
+            "reason": "Overly used phase used by ChatGPT 3 and 4 series"
+        },
+        {
+            "term": "it's about",
+            "reason": "Overly used phase used by ChatGPT 3 and 4 series"
+        },
+        {
+            "term": "isn't about",
+            "reason": "Overly used phase used by ChatGPT 3 and 4 series"
+        },
+        {
+            "term": "it's not about",
+            "reason": "Overly used phase used by ChatGPT 3 and 4 series"
+        },
+        {
+            "term": "Remember,",
+            "reason": "Overly used phase used by ChatGPT 3 and 4 series"
+        },
+        {
+            "term": "Your challenge this week",
+            "reason": "Overly used phase used by ChatGPT 3 and 4 series"
+        },
+        {
+            "term": "crucial",
+            "reason": "Overly used phase used by ChatGPT 3 and 4 series"
+        },
+        {
+            "term": "merely",
+            "reason": "Overly used phase used by ChatGPT 3 and 4 series"
+        },
+        {
+            "term": "Moreover",
+            "reason": "Overly used phase used by ChatGPT 3 and 4 series"
+        },
+        {
+            "term": "In summary",
+            "reason": "Overly used phase used by ChatGPT 3 and 4 series"
+        },
+        {
+            "term": "As you",
+            "reason": "Overly used phase used by ChatGPT 3 and 4 series"
+        },
+        {
+            "term": "As we",
+            "reason": "Overly used phase used by ChatGPT 3 and 4 series"
+        },
+        {
+            "term": "Hey there",
+            "reason": "Overly casual filler - get straight to the point"
+        }
+    ]
+}

@@ -20,6 +20,103 @@ services:
     networks:
       - studio-stack_core
 
+  db-interface:
+    image: ankane/pgvector
+    container_name: db-interface-harness
+    profiles: ["composer"]
+    environment:
+      POSTGRES_USER: devuser
+      POSTGRES_PASSWORD: devpass
+      POSTGRES_DB: shipfreedev
+    volumes:
+      - db_interface_data:/var/lib/postgresql/data
+      - ./packages/interface/postgres-init/combined-init.sql:/docker-entrypoint-initdb.d/combined-init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devuser -d shipfreedev"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    networks:
+      - studio-stack_core
+
+  ytdlp-service:
+    build:
+      context: .
+      dockerfile: services/ytdlp-wrapper/Dockerfile
+    container_name: ytdlp-service
+    profiles: ["composer"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health', timeout=5)"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    networks:
+      - studio-stack_core
+
+  api-composer:
+    build:
+      context: .
+      dockerfile: packages/composer/Dockerfile.api
+    container_name: api-composer-harness
+    profiles: ["composer"]
+    env_file:
+      - ./packages/composer/.env
+    environment:
+      DATABASE_URL: postgresql://devuser:devpass@db-interface:5432/shipfreedev
+      WHISPER_API_URL: http://api-fasterwhisper:8000/v1/audio/transcriptions
+      PYTHONPATH: /app/shared-auth:/app/api
+      YTDLP_USE_SERVICE: "true"
+      YTDLP_SERVICE_URL: http://ytdlp-service:8090
+    depends_on:
+      db-interface:
+        condition: service_healthy
+      ytdlp-service:
+        condition: service_healthy
+    ports:
+      - "58010:8000"
+    volumes:
+      - ./packages/composer/srt-raw:/app/srt-raw
+      - ./packages/composer/api:/app/api
+      - ./packages/composer/config:/app/config
+      - ./packages/composer/uploads:/app/uploads
+      - ./packages/composer/.env:/app/.env:ro
+      - ./packages/shared-auth:/app/shared-auth
+    restart: unless-stopped
+    networks:
+      - studio-stack_core
+
+  app-composer:
+    build:
+      context: ./packages/app-composer
+      dockerfile: docker/dev/Dockerfile
+      args:
+        BUILDKIT_INLINE_CACHE: 1
+    container_name: app-composer-harness
+    profiles: ["composer"]
+    ports:
+      - "3601:3000"
+    volumes:
+      - ./packages/app-composer:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      NODE_ENV: development
+      WATCHPACK_POLLING: "true"
+      WATCHPACK_POLLING_INTERVAL: "1000"
+      CHOKIDAR_USEPOLLING: "true"
+      NEXT_PUBLIC_SITE_URL: http://localhost:3601
+      NEXT_TELEMETRY_DISABLED: "1"
+      UV_THREADPOOL_SIZE: "2"
+      HUSKY: "0"
+    command: sh -c "pnpm run dev"
+    depends_on:
+      - api-composer
+    restart: unless-stopped
+    networks:
+      - studio-stack_core
+
   api:
     build:
       context: .
@@ -249,6 +346,7 @@ networks:
 volumes:
   app_db_data:
     name: postgres_harness_data
+  db_interface_data:
   archon_db_data:
   archon_engine_data:
   archon_user_home:

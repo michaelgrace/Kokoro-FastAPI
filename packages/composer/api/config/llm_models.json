@@ -1,0 +1,107 @@
+{
+  "models": [
+    {
+      "id": "gemini-3-pro-preview",
+      "provider": "google",
+      "model_name": "gemini-3-pro-preview",
+      "display_name": "Gemini 3 Pro Preview",
+      "description": "Google's most advanced model with 1M context window (FREE limited time)",
+      "context_window": 1000000,
+      "max_output_tokens": 65536,
+      "supports_streaming": true,
+      "supports_vision": true,
+      "cost_per_1k_input": 0.0,
+      "cost_per_1k_output": 0.0,
+      "modes": [
+        "content_generation",
+        "writing_assist"
+      ],
+      "default_for": [
+        "content_generation"
+      ],
+      "sort_order": 1
+    },
+    {
+      "id": "claude-sonnet-4.5",
+      "provider": "anthropic",
+      "model_name": "claude-sonnet-4-20250514",
+      "display_name": "Claude Sonnet 4.5",
+      "description": "Anthropic's balanced model - excellent reasoning and writing",
+      "context_window": 200000,
+      "max_output_tokens": 64000,
+      "supports_streaming": true,
+      "supports_vision": true,
+      "cost_per_1k_input": 0.003,
+      "cost_per_1k_output": 0.015,
+      "modes": [
+        "content_generation",
+        "writing_assist"
+      ],
+      "default_for": [],
+      "sort_order": 2
+    },
+    {
+      "id": "claude-opus-4.5",
+      "provider": "anthropic",
+      "model_name": "claude-opus-4-20250514",
+      "display_name": "Claude Opus 4.5",
+      "description": "Anthropic's most powerful model - best for complex reasoning",
+      "context_window": 200000,
+      "max_output_tokens": 32000,
+      "supports_streaming": true,
+      "supports_vision": true,
+      "cost_per_1k_input": 0.015,
+      "cost_per_1k_output": 0.075,
+      "modes": [
+        "content_generation",
+        "writing_assist"
+      ],
+      "default_for": [],
+      "sort_order": 3
+    },
+    {
+      "id": "gpt-5.1",
+      "provider": "openai",
+      "model_name": "gpt-4.1-2025-04-14",
+      "display_name": "GPT-5.1",
+      "description": "OpenAI's latest flagship model",
+      "context_window": 1047576,
+      "max_output_tokens": 32768,
+      "supports_streaming": true,
+      "supports_vision": true,
+      "cost_per_1k_input": 0.002,
+      "cost_per_1k_output": 0.008,
+      "modes": [
+        "content_generation",
+        "writing_assist"
+      ],
+      "default_for": [],
+      "sort_order": 4
+    },
+    {
+      "id": "claude-haiku-3.5",
+      "provider": "anthropic",
+      "model_name": "claude-3-5-haiku-20241022",
+      "display_name": "Claude Haiku 3.5",
+      "description": "Fast and efficient for KB chat and formatting tasks",
+      "context_window": 200000,
+      "max_output_tokens": 8192,
+      "supports_streaming": true,
+      "supports_vision": true,
+      "cost_per_1k_input": 0.0008,
+      "cost_per_1k_output": 0.004,
+      "modes": [
+        "kb_chat",
+        "content_generation",
+        "writing_assist",
+        "prompt_refinement"
+      ],
+      "default_for": [
+        "kb_chat",
+        "writing_assist",
+        "prompt_refinement"
+      ],
+      "sort_order": 5
+    }
+  ]
+}

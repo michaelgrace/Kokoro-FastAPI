@@ -1,0 +1,234 @@
+{
+    "tools": [
+        {
+            "id": "autoresponder",
+            "name": "Autoresponder",
+            "icon": "Mail",
+            "description": "Automated email sequences that nurture leads and build relationships on autopilot",
+            "status": "premium",
+            "categories": [
+                "client_relationship",
+                "close_the_sale"
+            ],
+            "url": "http://localhost:3000/",
+            "openInNewWindow": true,
+            "enabled": false
+        },
+        {
+            "id": "campaigns",
+            "name": "Campaigns",
+            "icon": "Send",
+            "description": "One-time broadcasts to your entire list for announcements and promotions",
+            "status": "premium",
+            "categories": [
+                "lead_generation",
+                "client_relationship"
+            ],
+            "url": "http://localhost:3000/",
+            "openInNewWindow": true,
+            "enabled": false
+        },
+        {
+            "id": "newsletters",
+            "name": "Newsletters",
+            "icon": "Newspaper",
+            "description": "Regular content delivery to keep your audience engaged and informed",
+            "status": "premium",
+            "categories": [
+                "client_relationship",
+                "lead_generation"
+            ],
+            "url": "http://localhost:3000/",
+            "openInNewWindow": true,
+            "enabled": false
+        },
+        {
+            "id": "docsign",
+            "name": "DocSign",
+            "icon": "PenTool",
+            "description": "Contract signing, proposals, and agreements - the essential tool for the close",
+            "status": "premium",
+            "categories": [
+                "close_the_sale",
+                "client_relationship"
+            ],
+            "url": "http://localhost:3000/",
+            "openInNewWindow": true,
+            "enabled": false
+        },
+        {
+            "id": "analytics",
+            "name": "Analytics",
+            "icon": "BarChart3",
+            "description": "Track email performance, content metrics, and audience engagement",
+            "status": "coming-soon",
+            "categories": [
+                "insights"
+            ],
+            "url": "http://localhost:3000/",
+            "openInNewWindow": true,
+            "enabled": false
+        },
+        {
+            "id": "lead-magnets",
+            "name": "Lead Magnets",
+            "icon": "Target",
+            "description": "Create downloadable offers that build your email list and attract ideal clients",
+            "status": "coming-soon",
+            "categories": [
+                "lead_generation",
+                "free_tools"
+            ],
+            "url": "http://localhost:3000/",
+            "openInNewWindow": true,
+            "enabled": false
+        },
+        {
+            "id": "publisher",
+            "name": "Publisher",
+            "icon": "Globe",
+            "description": "Multi-platform content distribution - publish to social media, blogs, and more",
+            "status": "premium",
+            "categories": [
+                "distribution",
+                "close_the_sale"
+            ],
+            "url": "http://localhost:3000/",
+            "openInNewWindow": true,
+            "enabled": false
+        },
+        {
+            "id": "linkedme",
+            "name": "LinkedMe",
+            "icon": "Link",
+            "description": "Bio link page builder - one link to rule them all",
+            "status": "free",
+            "categories": [
+                "free_tools",
+                "lead_generation"
+            ],
+            "url": "/linkedme",
+            "openInNewWindow": false,
+            "enabled": true
+        },
+        {
+            "id": "teleprompter",
+            "name": "Teleprompter",
+            "icon": "Monitor",
+            "description": "Script reader for smooth video recording - read your scripts like a pro",
+            "status": "free",
+            "categories": [
+                "free_tools",
+                "media_tools"
+            ],
+            "url": "/teleprompter",
+            "openInNewWindow": false,
+            "enabled": true
+        },
+        {
+            "id": "offer-page",
+            "name": "Offer Page",
+            "icon": "FileText",
+            "description": "Sales page builder for your offers - convert visitors into customers",
+            "status": "free",
+            "categories": [
+                "free_tools",
+                "lead_generation"
+            ],
+            "url": "/offer-page",
+            "openInNewWindow": false,
+            "enabled": true
+        },
+        {
+            "id": "text-to-speech",
+            "name": "Text To Speech",
+            "icon": "Volume2",
+            "description": "Convert text to natural-sounding speech with Kokoro TTS engine",
+            "status": "free",
+            "categories": [
+                "media_tools"
+            ],
+            "url": "/text-to-speech",
+            "openInNewWindow": false,
+            "enabled": true
+        },
+        {
+            "id": "speech-to-text",
+            "name": "Speech To Text",
+            "icon": "Mic",
+            "description": "Transcribe audio and video with FasterWhisper AI - fast and accurate",
+            "status": "free",
+            "categories": [
+                "media_tools"
+            ],
+            "url": "/speech-to-text",
+            "openInNewWindow": false,
+            "enabled": true
+        },
+        {
+            "id": "ab-roll",
+            "name": "A/B Roll",
+            "icon": "Film",
+            "description": "Automated video editing with A-roll and B-roll integration (experimental)",
+            "status": "coming-soon",
+            "categories": [
+                "media_tools"
+            ],
+            "url": "http://localhost:3000/",
+            "openInNewWindow": true,
+            "enabled": false
+        },
+        {
+            "id": "ai-shorts",
+            "name": "AI Shorts",
+            "icon": "Film",
+            "description": "Create shorts from long form video (experimental)",
+            "status": "coming-soon",
+            "categories": [
+                "media_tools"
+            ],
+            "url": "http://localhost:3000/",
+            "openInNewWindow": true,
+            "enabled": false
+        },
+        {
+            "id": "video-thumbnail",
+            "name": "Video Thumbnail",
+            "icon": "Image",
+            "description": "AI-powered thumbnail generation for maximum click-through rates",
+            "status": "coming-soon",
+            "categories": [
+                "media_tools"
+            ],
+            "url": "http://localhost:3000/",
+            "openInNewWindow": true,
+            "enabled": false
+        },
+        {
+            "id": "book-writer",
+            "name": "Book Writer",
+            "icon": "BookOpen",
+            "description": "AI-assisted long-form content creation for ebooks and digital products",
+            "status": "coming-soon",
+            "categories": [
+                "content"
+            ],
+            "url": "http://localhost:3000/",
+            "openInNewWindow": true,
+            "enabled": false
+        },
+        {
+            "id": "ai-assistant",
+            "name": "AI Assistant",
+            "icon": "Bot",
+            "description": "Your personal AI helper for content creation, research, and automation",
+            "status": "coming-soon",
+            "categories": [
+                "productivity"
+            ],
+            "url": "http://localhost:3000/",
+            "openInNewWindow": true,
+            "enabled": false
+        }
+    ]
+}

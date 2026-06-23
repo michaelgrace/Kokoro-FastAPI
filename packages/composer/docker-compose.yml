@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: subs
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+      x-bake:
+        tags:
+          - local/yt-sub-api:latest
+    env_file: .env
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"  # API endpoint
+    volumes:
+      - ./captions:/app/captions
+      - ./api:/app/api
+      - ./.env:/app/.env:ro
+    extra_hosts:
+      - "ragflow-server:host-gateway"
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+      x-bake:
+        tags:
+          - local/yt-sub-ui:latest
+    env_file: .env
+    depends_on:
+      - api
+    ports:
+      - "8100:8100"
+    volumes:
+      - ./ui:/app/ui
+      - ./.env:/app/.env:ro
+
+volumes:
+  pgdata:
