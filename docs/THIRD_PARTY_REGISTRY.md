@@ -8,6 +8,8 @@ This registry documents role, ownership, upgrade cadence, and integration policy
 | OpenMontage | `third_party/openmontage` | Production/render capability | `services/api` | Bi-weekly check, monthly pin update | Rendering API and media pipeline changes | Keep output contracts first-party |
 | RAGFlow | `third_party/ragflow` | Knowledge retrieval backend | `services/api` | Bi-weekly check, monthly pin update | Retrieval/chunking behavior changes | Transcriptions are normalized for RAGFlow by default |
 | Headroom | `third_party/headroom` | Chunk compression before LLM handoff | `services/api` | Bi-weekly check, monthly pin update | Compression quality/token tradeoff | Optional stage before prompt assembly |
+| yt-dlp | `third_party/yt-dlp` | Media metadata extraction and source acquisition utility | `services/ytdlp-wrapper`, `services/api` | Bi-weekly check, monthly pin update | Upstream extractor behavior and site compatibility drift | Access via isolated wrapper (`services/ytdlp-wrapper`); avoid embedding upstream code inside first-party packages |
+| Loop Library | `third_party/loop-library` | Reusable loop patterns and optional catalog worker for agent workflow design | `services/api`, `docs/PLANNING` | Weekly check, monthly pin update | Cloudflare runtime assumptions (Durable Objects, Turnstile), workflow drift if loop prompts bypass first-party gates | Keep as third-party submodule; consume via first-party adapters for Archon/dev-harness and treat Cloudflare worker as optional evaluation path |
 
 ## Upgrade Process
 

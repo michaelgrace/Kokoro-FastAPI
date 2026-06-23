@@ -116,6 +116,12 @@ These items are accepted for insertion into pending workflow tracking.
 	6. semgrep timeout path now performs one bounded retry with extended timeout before failing the gate.
 	7. closure evidence: `artifacts/validation/e2e-report-20260614-220447.json` shows overall pass.
 
+### PIV-HARNESS-009: Loop Library Cloudflare evaluation setup
+- Objective: stand up an optional local-to-cloud evaluation path for Loop Library worker deployment assumptions (Wrangler, Durable Objects, Turnstile) without changing default studio-harness runtime.
+- Validation: setup guide and profile proposal are documented; evaluation checklist captures go or no-go criteria against Archon-first orchestration boundaries.
+- Dependencies: PIV-HARNESS-003.
+- Status: pending.
+
 ## Milestone M0: Harness Stabilization
 
 ### PIV-HARNESS-001: Canonical memory bootstrap

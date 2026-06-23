@@ -11,6 +11,7 @@ Last updated: 2026-06-14
 | PIV-COMP-003 | in progress | target architecture drafted with operational budgets and gates | 2026-06-14 |
 | PIV-COMP-004 | in progress | golden corpus plan, fixtures, and regression harness with initial pass evidence | 2026-06-14 |
 | PIV-COMP-005 | in progress | jobs slice implemented behind first-party service and adapter, parity and gates in progress | 2026-06-14 |
+| PIV-COMP-006 | pending | shared-auth seam issue logged to reconcile composer Supabase JWT path vs BetterAuth direction and assess reusable UI extraction path into agent-native | 2026-06-22 |
 
 ## Milestone C0: Discovery and Contracts
 
@@ -44,6 +45,12 @@ Last updated: 2026-06-14
 - Validation: parity checks pass; route migrated behind adapter seam.
 - Dependencies: PIV-COMP-003, PIV-COMP-004.
 - Status: in progress (POST /jobs and GET /jobs/{job_id} implemented behind first-party service/adapter with parity tests and gate evidence in progress).
+
+### PIV-COMP-006 Shared-auth legacy migration seam (Supabase -> BetterAuth)
+- Objective: reconcile composer shared-auth legacy Supabase JWT path with BetterAuth target direction without breaking current composer runtime.
+- Validation: auth seam decision record approved; migrated or adapterized auth contract passes compose-harness checks; extraction feasibility note completed for rendering app-composer UI inside agent-native.
+- Dependencies: PIV-COMP-003, PIV-COMP-005.
+- Status: pending.
 
 ## Mandatory phase gates
 - contract tests updated and passing

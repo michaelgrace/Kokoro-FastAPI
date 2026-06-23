@@ -25,3 +25,6 @@
 [submodule "third_party/yt-dlp"]
 	path = third_party/yt-dlp
 	url = https://github.com/yt-dlp/yt-dlp.git
+[submodule "third_party/loop-library"]
+	path = third_party/loop-library
+	url = https://github.com/Forward-Future/loop-library.git

@@ -64,3 +64,8 @@ items:
     column: backlog
     suggested_workflow: archon-comprehensive-pr-review
     branch: piv/mvp-007-e2e-validation
+  - piv_id: PIV-HARNESS-009
+    issue_key: GH-PIV-HARNESS-009
+    column: backlog
+    suggested_workflow: archon-assist
+    branch: piv/harness-009-loop-library-cloudflare-eval
